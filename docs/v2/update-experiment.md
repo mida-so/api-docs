@@ -44,6 +44,8 @@ import ApiEndpointLayout from '@site/src/components/ApiEndpointLayout';
 | `targeting` | object | Update experiment-level targeting rules |
 | `sitewide` | boolean | Confirms the experiment should run on every page. Only needed when this update would leave its variants stored for all pages with no URL rule. See [Changing the pages an experiment runs on](#changing-the-pages-an-experiment-runs-on) |
 | `tags` | array | Experiment tags for organization |
+| `stop_when_significant` | boolean | `true` ends the test automatically once the result is statistically significant (stored as `completion_stats_significant_flag`) |
+| `when_to_load` | object | When variant code runs: `{ "mode": "direct" \| "URLChange" \| "DOMChange" \| "specificDOMChange" \| "waitFor" \| "URLChangeAndWaitFor", "selector": "..." }`. `selector` is required for `specificDOMChange`, `waitFor` and `URLChangeAndWaitFor`. Same as **When to load** on the Configuration step |
 | `secondary_goal_keys` | array | Replace the goal-based secondary metrics with these goals, referenced by key |
 
 Partial updates are shallow at the top level: omit a top-level field to leave it unchanged. When you send arrays such as `variants`, `tags`, or grouped targeting rules, the provided array becomes the new value for that field.
@@ -131,7 +133,7 @@ Use the same variant rules as [Create Experiment](./create-experiment):
 | `end_test_date` | string | Auto-end date in ISO 8601 format. |
 | `is_mab` | integer | `1` enables Multi-Armed Bandit mode. |
 | `is_autopilot` | integer | `1` enables autopilot traffic allocation. |
-| `distribution` | object/string | Variant traffic distribution settings. |
+| `distribution` | object/string | Custom split as whole percentages per arm, keyed by Control and every variant name exactly as stored, totalling 100, e.g. `{ "Control": 30, "Variant 1": 70 }`. `null` or `{}` is an even split. Anything else is refused with `400`, because the tag splits by these names. |
 | `bayesian` | integer | `1` for Bayesian statistics, `0` for frequentist. |
 | `dom_change_path` | string | DOM change execution mode. |
 | `trigger_variant_change` | string | When variant code should execute on dynamic/SPAs. |
