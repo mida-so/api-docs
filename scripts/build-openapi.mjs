@@ -11,6 +11,8 @@ const outFile = path.join(root, 'static/openapi.json');
 
 const TAGS = {
   experiment: 'Experiments', experiments: 'Experiments', 'create-experiment': 'Experiments',
+  'experiment-vitals': 'Experiments',
+  corpus: 'Benchmarks',
   goal: 'Goals', goals: 'Goals',
   event: 'Events', events: 'Events',
   hypotheses: 'Hypotheses',

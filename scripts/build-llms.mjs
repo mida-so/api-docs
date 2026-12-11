@@ -12,6 +12,8 @@ const site = 'https://docs.mida.so';
 // Same grouping as openapi.json tags, keyed by the path segment after /project/{project_key}/.
 const GROUPS = {
   experiment: 'Experiments', experiments: 'Experiments', 'create-experiment': 'Experiments',
+  'experiment-vitals': 'Experiments',
+  corpus: 'Benchmarks',
   goal: 'Goals', goals: 'Goals',
   event: 'Events', events: 'Events',
   hypotheses: 'Hypotheses',
@@ -20,7 +22,7 @@ const GROUPS = {
   survey: 'Surveys', surveys: 'Surveys', 'create-survey': 'Surveys',
   account: 'Account',
 };
-const ORDER = ['Account', 'Projects', 'Experiments', 'Goals', 'Events', 'Hypotheses', 'Personalization', 'Exclusion groups', 'Surveys'];
+const ORDER = ['Account', 'Projects', 'Experiments', 'Benchmarks', 'Goals', 'Events', 'Hypotheses', 'Personalization', 'Exclusion groups', 'Surveys'];
 
 // A plain "string" JSX prop. The props this script reads are never objects.
 function prop(src, name) {
